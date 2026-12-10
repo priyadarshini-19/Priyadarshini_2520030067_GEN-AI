@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment 10 - Transformer Comparison</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 750px;
+            margin: auto;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        pre {
+            background: #eee;
+            padding: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>BERT vs DistilGPT-2 vs Flan-T5</h2>
+
+    <label>BERT sentence (include [MASK]):</label>
+    <input id="bert" value="The data structure that uses LIFO order is a [MASK].">
+
+    <label>Question or sentence:</label>
+    <input id="text" value="Which data structure uses LIFO order?">
+
+    <label>Optional context:</label>
+    <textarea id="context" placeholder="Enter additional context"></textarea>
+
+    <button onclick="compareModels()">Compare Models</button>
+    <button onclick="runGolden()">Run Golden Test</button>
+
+    <h3>Results</h3>
+    <pre id="result">Results will appear here.</pre>
+</div>
+
+<script>
+async function compareModels() {
+    const response = await fetch("/compare", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            bert_text: document.getElementById("bert").value,
+            text: document.getElementById("text").value,
+            context: document.getElementById("context").value
+        })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").textContent =
+        JSON.stringify(data, null, 2);
+}
+
+async function runGolden() {
+    const response = await fetch("/golden");
+    const data = await response.json();
+    document.getElementById("result").textContent =
+        JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
