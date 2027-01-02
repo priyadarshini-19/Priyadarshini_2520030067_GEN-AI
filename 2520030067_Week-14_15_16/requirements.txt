@@ -1,0 +1,4 @@
+pymongo
+chromadb
+sentence-transformers
+numpy
